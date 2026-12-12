@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Получить Робуксы</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        #robuxButton {
+            padding: 20px 40px;
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.1s;
+            position: absolute;
+        }
+
+        .title {
+            position: absolute;
+            top: 50px;
+            color: white;
+            font-size: 36px;
+            text-align: center;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <h1 class="title">Бесплатные Робуксы!</h1>
+    <button id="robuxButton">Получить Робуксы</button>
+
+    <script>
+        const button = document.getElementById('robuxButton');
+        
+        // Начальная позиция кнопки по центру
+        button.style.left = '50%';
+        button.style.top = '50%';
+        button.style.transform = 'translate(-50%, -50%)';
+
+        button.addEventListener('mouseover', function() {
+            // Получаем размеры окна
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+            
+            // Получаем размеры кнопки
+            const buttonWidth = button.offsetWidth;
+            const buttonHeight = button.offsetHeight;
+            
+            // Генерируем случайную позицию в пределах окна
+            const randomX = Math.random() * (windowWidth - buttonWidth);
+            const randomY = Math.random() * (windowHeight - buttonHeight);
+            
+            // Применяем новую позицию
+            button.style.left = randomX + 'px';
+            button.style.top = randomY + 'px';
+            button.style.transform = 'none';
+        });
+
+        button.addEventListener('click', function() {
+            alert('Ты слишком быстрый! Но робуксов всё равно нет 😄');
+        });
+    </script>
+</body>
+</html>
